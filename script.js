@@ -107,14 +107,14 @@ const config = {
 const rankings = {
   "updated": "2026-11-28",
   "jgs": {
-    "rank_overall": 3317,
-    "gross_scoring_average": 86.9,
-    "class_rank": 797,
-    "state_rank": 519,
+    "rank_overall": 3187,
+    "gross_scoring_average": 85.21,
+    "class_rank": 769,
+    "state_rank": 513,
     "state_class_rank": 115,
-    "events": 10,
-    "strength_of_tournaments": 94.7,
-    "scoring_diff": 11.17
+    "events": 11,
+    "strength_of_tournaments": 96.01,
+    "scoring_diff": 10.41
   },
   "tugr": {
     "global": 3402,
@@ -194,14 +194,14 @@ const rankings = {
     },
     {
       "date": "2026-11-28",
-      "jgs.rank_overall": 3317,
-      "jgs.gross_scoring_average": 86.9,
-      "jgs.class_rank": 797,
-      "jgs.state_rank": 519,
+      "jgs.rank_overall": 3187,
+      "jgs.gross_scoring_average": 85.21,
+      "jgs.class_rank": 769,
+      "jgs.state_rank": 513,
       "jgs.state_class_rank": 115,
-      "jgs.events": 10,
-      "jgs.strength_of_tournaments": 94.7,
-      "jgs.scoring_diff": 11.17,
+      "jgs.events": 11,
+      "jgs.strength_of_tournaments": 96.01,
+      "jgs.scoring_diff": 10.41,
       "tugr.global": 3402,
       "tugr.relative_strokes": 23.4681693,
       "tugr.country": 2991,
