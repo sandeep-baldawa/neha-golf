@@ -292,6 +292,29 @@ def finish(js: str, merged: dict, history: list, dry_run: bool,
     return 1 if hard_failures else 0
 
 
+STALE_WARN = 3
+STALE_FAIL = 7
+
+
+def unchanged_runs(merged: dict, history: list) -> int:
+    """Consecutive recorded runs whose TUGR figure matches today's.
+
+    A silently failing fetch is indistinguishable from a successful one once
+    previous values are carried forward, so the only symptom is a number that
+    stops moving. TUGR is recomputed from everyone's results, so a week of
+    byte-identical relative strokes means the pipe, not the player.
+    """
+    today = (merged.get("tugr") or {}).get("relative_strokes")
+    if today is None:
+        return 0
+    run = 0
+    for point in reversed(history):
+        if point.get("tugr.relative_strokes") != today:
+            break
+        run += 1
+    return run
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true",
@@ -312,32 +335,37 @@ def main() -> int:
 
     results: dict = {}
     hard_failures: list[str] = []
+    provenance: dict[str, str] = {}
 
+    hand_jgs: dict = {}
     if args.set_jgs:
         # Merged over whatever is already stored, so a partial update is fine.
         try:
-            typed = parse_set_jgs(args.set_jgs)
+            hand_jgs = parse_set_jgs(args.set_jgs)
         except ValueError as e:
             print(f"jgs: {e}")
             return 2
-        results["jgs"] = {**(previous.get("jgs") or {}), **typed}
-        print("jgs: set by hand — " + ", ".join(f"{k}={v}" for k, v in typed.items()))
-        merged = {
-            "updated": date.today().isoformat(),
-            "jgs": results["jgs"],
-            "tugr": previous.get("tugr", {}),
-        }
-        return finish(js, merged, previous.get("history") or [], args.dry_run, [])
+        results["jgs"] = {**(previous.get("jgs") or {}), **hand_jgs}
+        provenance["jgs"] = "hand-entered"
+        print("jgs: set by hand — " + ", ".join(f"{k}={v}" for k, v in hand_jgs.items()))
 
+    # This used to return early, which silently froze TUGR on every local run,
+    # for nine months of nobody noticing. Typing one source in by hand is no
+    # reason to stop fetching the other.
     for name, fn in (("tugr", fetch_tugr), ("jgs", fetch_jgs)):
+        if name == "jgs" and hand_jgs:
+            continue  # typed figures beat the network
         source = cfg.get(name) or {}
         if not source.get("enabled"):
             print(f"{name}: disabled")
             continue
         try:
             results[name] = fn(source)
+            provenance[name] = "fetched"
+            print(f"{name}: fetched")
         except requests.RequestException as e:
-            print(f"{name}: fetch failed, keeping previous values ({e})")
+            provenance[name] = "CARRIED FORWARD — fetch failed"
+            print(f"{name}: FETCH FAILED, carrying forward previous values ({e})")
         except ValueError as e:
             print(f"{name}: PARSE FAILURE — {e}")
             hard_failures.append(name)
@@ -352,7 +380,19 @@ def main() -> int:
         "jgs": results.get("jgs", previous.get("jgs", {})),
         "tugr": results.get("tugr", previous.get("tugr", {})),
     }
-    return finish(js, merged, history, args.dry_run, hard_failures)
+    for name in ("tugr", "jgs"):
+        provenance.setdefault(name, "carried forward")
+    print("source: " + ", ".join(f"{k}={v}" for k, v in sorted(provenance.items())))
+
+    frozen = unchanged_runs(merged, history)
+    if frozen >= STALE_FAIL:
+        print(f"tugr: STALE — relative_strokes identical across the last {frozen} "
+              f"recorded runs. The fetch is probably broken, not the golf.")
+    elif frozen >= STALE_WARN:
+        print(f"tugr: note — relative_strokes unchanged across {frozen} runs.")
+
+    rc = finish(js, merged, history, args.dry_run, hard_failures)
+    return 3 if (rc == 0 and frozen >= STALE_FAIL) else rc
 
 
 if __name__ == "__main__":
