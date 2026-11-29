@@ -25,6 +25,17 @@ Usage:
 
 from __future__ import annotations
 
+# Corporate TLS interception (Zscaler) presents a chain OpenSSL rejects but the
+# OS verifier accepts, the same chain curl trusts via the macOS keychain. Hand
+# verification to the OS when truststore is present. CI runners sit behind no
+# proxy and need no package, so the guard keeps them working unchanged.
+try:
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 import argparse
 import json
 import re
