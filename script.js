@@ -117,16 +117,16 @@ const rankings = {
     "scoring_diff": 10.41
   },
   "tugr": {
-    "global": 3402,
-    "relative_strokes": 23.4681693,
-    "country": 2991,
-    "state": 698,
-    "county": 32,
+    "global": 3319,
+    "relative_strokes": 23.1768695,
+    "country": 2906,
+    "state": 688,
+    "county": 31,
     "hometown": 9,
-    "rounds": 54,
-    "competitors_played": 99,
-    "competitors_beaten": 22,
-    "win_rate": 22.2
+    "rounds": 55,
+    "competitors_played": 112,
+    "competitors_beaten": 29,
+    "win_rate": 25.9
   },
   "history": [
     {
@@ -202,16 +202,16 @@ const rankings = {
       "jgs.events": 11,
       "jgs.strength_of_tournaments": 96.01,
       "jgs.scoring_diff": 10.41,
-      "tugr.global": 3402,
-      "tugr.relative_strokes": 23.4681693,
-      "tugr.country": 2991,
-      "tugr.state": 698,
-      "tugr.county": 32,
+      "tugr.global": 3319,
+      "tugr.relative_strokes": 23.1768695,
+      "tugr.country": 2906,
+      "tugr.state": 688,
+      "tugr.county": 31,
       "tugr.hometown": 9,
-      "tugr.rounds": 54,
-      "tugr.competitors_played": 99,
-      "tugr.competitors_beaten": 22,
-      "tugr.win_rate": 22.2
+      "tugr.rounds": 55,
+      "tugr.competitors_played": 112,
+      "tugr.competitors_beaten": 29,
+      "tugr.win_rate": 25.9
     }
   ]
 };
