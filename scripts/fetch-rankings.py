@@ -212,7 +212,34 @@ JGS_BOUNDS = {
 }
 
 
-def parse_set_jgs(pairs: list[str]) -> dict:
+# Junior Golf Hub publishes her profile without a login, but as a web page
+# rather than an API, so these are typed in too. JGH counts small-field and
+# one-day events that JGS discards, so its event count and differential are
+# both higher — the two rankings are not measuring the same set of rounds.
+JGH_ALIASES = {
+    "rank": "rank_overall",
+    "class": "class_rank",
+    "state": "state_rank",
+    "gross": "scoring_average",
+    "diff": "scoring_diff",
+    "events": "tournaments",
+    "rounds": "rounds",
+    "field": "avg_field_size",
+}
+
+JGH_BOUNDS = {
+    "rank_overall": (1, 100000),
+    "class_rank": (1, 100000),
+    "state_rank": (1, 100000),
+    "scoring_average": (50, 130),
+    "scoring_diff": (0, 60),
+    "tournaments": (0, 300),
+    "rounds": (0, 500),
+    "avg_field_size": (1, 300),
+}
+
+
+def parse_set(pairs: list[str], aliases: dict, bounds: dict) -> dict:
     """Turn `diff=11.17 rank=3317` into the stored field names."""
     out: dict = {}
     for pair in pairs:
@@ -220,17 +247,17 @@ def parse_set_jgs(pairs: list[str]) -> dict:
             raise ValueError(f"{pair!r} is not key=value")
         key, _, raw = pair.partition("=")
         key = key.strip().lower()
-        field = JGS_ALIASES.get(key)
+        field = aliases.get(key)
         if not field:
             raise ValueError(
-                f"unknown field {key!r}. Known: " + ", ".join(sorted(JGS_ALIASES))
+                f"unknown field {key!r}. Known: " + ", ".join(sorted(aliases))
             )
         raw = raw.strip().replace(",", "")
         try:
             value = float(raw) if "." in raw else int(raw)
         except ValueError:
             raise ValueError(f"{key}={raw!r} is not a number")
-        lo, hi = JGS_BOUNDS[field]
+        lo, hi = bounds[field]
         if not (lo <= value <= hi):
             raise ValueError(
                 f"{key}={value} is outside the sane range {lo}-{hi}. "
@@ -238,6 +265,14 @@ def parse_set_jgs(pairs: list[str]) -> dict:
             )
         out[field] = value
     return out
+
+
+def parse_set_jgs(pairs: list[str]) -> dict:
+    return parse_set(pairs, JGS_ALIASES, JGS_BOUNDS)
+
+
+def parse_set_jgh(pairs: list[str]) -> dict:
+    return parse_set(pairs, JGH_ALIASES, JGH_BOUNDS)
 
 
 def read_existing(js: str) -> dict:
@@ -271,7 +306,7 @@ def finish(js: str, merged: dict, history: list, dry_run: bool,
     today = merged["updated"]
     # History carries flat keys so the renderer can look one up by path.
     point = {"date": today}
-    for group in ("jgs", "tugr"):
+    for group in ("jgs", "tugr", "jgh"):
         for key, value in (merged.get(group) or {}).items():
             point[f"{group}.{key}"] = value
     history = [h for h in history if h.get("date") != today]
@@ -286,7 +321,7 @@ def finish(js: str, merged: dict, history: list, dry_run: bool,
 
     SCRIPT_JS.write_text(write_block(js, merged))
     counts = ", ".join(f"{g} ({len(merged.get(g) or {})} fields)"
-                       for g in ("jgs", "tugr") if merged.get(g))
+                       for g in ("jgs", "tugr", "jgh") if merged.get(g))
     print(f"Wrote rankings for {today}: {counts}")
     print(f"History points: {len(merged['history'])}")
     return 1 if hard_failures else 0
@@ -322,6 +357,10 @@ def main() -> int:
     ap.add_argument("--set-jgs", nargs="+", metavar="KEY=VALUE", default=None,
                     help="type JGS figures in by hand, e.g. diff=11.17 gross=86.9 "
                          "rank=3317 class=797 events=10. Skips the network entirely.")
+    ap.add_argument("--set-jgh", nargs="+", metavar="KEY=VALUE", default=None,
+                    help="type Junior Golf Hub figures in by hand, e.g. "
+                         "rank=2707 class=655 state=592 gross=84.44 diff=12.27 "
+                         "events=27 rounds=36. Other sources still fetch.")
     args = ap.parse_args()
 
     cfg = json.loads(SOURCES_JSON.read_text()).get("rankings", {})
@@ -348,6 +387,16 @@ def main() -> int:
         results["jgs"] = {**(previous.get("jgs") or {}), **hand_jgs}
         provenance["jgs"] = "hand-entered"
         print("jgs: set by hand — " + ", ".join(f"{k}={v}" for k, v in hand_jgs.items()))
+
+    if args.set_jgh:
+        try:
+            hand_jgh = parse_set_jgh(args.set_jgh)
+        except ValueError as e:
+            print(f"jgh: {e}")
+            return 2
+        results["jgh"] = {**(previous.get("jgh") or {}), **hand_jgh}
+        provenance["jgh"] = "hand-entered"
+        print("jgh: set by hand — " + ", ".join(f"{k}={v}" for k, v in hand_jgh.items()))
 
     # This used to return early, which silently froze TUGR on every local run,
     # for nine months of nobody noticing. Typing one source in by hand is no
@@ -379,8 +428,9 @@ def main() -> int:
         "updated": date.today().isoformat(),
         "jgs": results.get("jgs", previous.get("jgs", {})),
         "tugr": results.get("tugr", previous.get("tugr", {})),
+        "jgh": results.get("jgh", previous.get("jgh", {})),
     }
-    for name in ("tugr", "jgs"):
+    for name in ("tugr", "jgs", "jgh"):
         provenance.setdefault(name, "carried forward")
     print("source: " + ", ".join(f"{k}={v}" for k, v in sorted(provenance.items())))
 

@@ -20,6 +20,9 @@ const config = {
   jgsProfileUrl: "https://www.juniorgolfscoreboard.com/ranking_lookup.asp?fname=Neha&lname=Baldawa&city=Pleasanton&state=CA",
   tugrProfileUrl: "https://tugr.org/junior/player/neha%20baldawa%20:%20pleasanton,%20ca;%20usa%20(2028)%7C%7CJUNIOR_GIRLS",
   ncsaProfileUrl: "",
+  // Junior Golf Hub's ranking. Public, so a coach can check it without a
+  // subscription — the one verification link here that needs no account.
+  jghProfileUrl: "https://juniorgolfhub.com/rankings/profile/147777/neha-baldawa",
 
   // Press coverage. Each entry appears in the verification links row.
   press: [
@@ -99,6 +102,11 @@ const config = {
   // Off by default. The linked JGS profile carries the current ranking.
   showJgsRankNumber: false,
   jgsRankNumber: "~3,240",
+  // JGH ranks her ahead of JGS (2,707 against 3,187) because it counts the
+  // small-field and one-day events JGS throws out. If you would rather all
+  // three numbers appeared together, set showJgsRankNumber true as well —
+  // showing only the most favourable one is the thing a coach would notice.
+  showJghRankNumber: true,
 };
 
 /* ==========================================================================
@@ -130,6 +138,15 @@ const rankings = {
     "competitors_played": 112,
     "competitors_beaten": 29,
     "win_rate": 25.9
+  },
+  "jgh": {
+    "rank_overall": 2707,
+    "class_rank": 655,
+    "state_rank": 592,
+    "scoring_average": 84.44,
+    "scoring_diff": 12.27,
+    "tournaments": 27,
+    "rounds": 36
   },
   "history": [
     {
@@ -256,7 +273,14 @@ const rankings = {
       "tugr.rounds": 55,
       "tugr.competitors_played": 112,
       "tugr.competitors_beaten": 29,
-      "tugr.win_rate": 25.9
+      "tugr.win_rate": 25.9,
+      "jgh.rank_overall": 2707,
+      "jgh.class_rank": 655,
+      "jgh.state_rank": 592,
+      "jgh.scoring_average": 84.44,
+      "jgh.scoring_diff": 12.27,
+      "jgh.tournaments": 27,
+      "jgh.rounds": 36
     }
   ]
 };
@@ -602,6 +626,7 @@ function renderQuickLinks() {
   const links = [
     { url: config.jgsProfileUrl, label: "Junior Golf Scoreboard", sub: "Verify ranking ↗" },
     { url: config.tugrProfileUrl, label: "TUGR rankings", sub: "Open TUGR profile ↗" },
+    { url: config.jghProfileUrl, label: "Junior Golf Hub", sub: "Verify ranking ↗" },
     { url: config.ncsaProfileUrl, label: "NCSA profile", sub: "Open NCSA ↗" },
     { url: config.priorityStatusUrl, label: "U.S. Kids priority status", sub: "Verify status ↗" },
     ...(config.press || []).filter(p => p.url).map(p => ({ url: p.url, label: p.label, sub: `${p.source} ↗` })),
@@ -985,8 +1010,9 @@ function renderRankings() {
   if (!section) return;
   const j = rankings.jgs || {};
   const t = rankings.tugr || {};
+  const g = rankings.jgh || {};
   if (!config.showRankings || !rankings.updated ||
-      (!Object.keys(j).length && !Object.keys(t).length)) {
+      (!Object.keys(j).length && !Object.keys(t).length && !Object.keys(g).length)) {
     section.hidden = true;
     return;
   }
@@ -1054,6 +1080,16 @@ function renderRankings() {
       });
     }
   }
+  if (config.showJghRankNumber && typeof g.rank_overall === "number") {
+    const where = [];
+    if (typeof g.class_rank === "number") where.push(`${g.class_rank.toLocaleString()} in the class of 2028`);
+    if (typeof g.state_rank === "number") where.push(`${g.state_rank.toLocaleString()} in California`);
+    cards.push({
+      kicker: "JUNIOR GOLF HUB RANK",
+      value: g.rank_overall.toLocaleString(),
+      body: where.length ? where.join(", ") + "." : "Junior Golf Hub, overall.",
+    });
+  }
 
   if (!cards.length) { section.hidden = true; return; }
   section.hidden = false;
@@ -1066,13 +1102,17 @@ function renderRankings() {
   /* TUGR has a public API and is fetched daily. The Junior Golf Scoreboard
      dashboard is behind a paid subscription, so those figures are typed in —
      the wording must not imply otherwise. */
-  const hasJ = Object.keys(j).length, hasT = Object.keys(t).length;
-  setText("rankingsIntro",
-    hasJ && hasT ? "TUGR figures refresh automatically each morning. Junior Golf Scoreboard figures are entered from its subscriber dashboard."
-    : hasT ? "Refreshed automatically each morning from TUGR."
-    : "From the Junior Golf Scoreboard subscriber dashboard.");
+  const hasT = Object.keys(t).length;
+  const typed = [
+    Object.keys(j).length && "Junior Golf Scoreboard",
+    Object.keys(g).length && "Junior Golf Hub",
+  ].filter(Boolean);
+  setText("rankingsIntro", [
+    hasT && "TUGR figures refresh automatically each morning.",
+    typed.length && `${typed.join(" and ")} figures are entered by hand from ${typed.length > 1 ? "their profiles" : "its profile"}.`,
+  ].filter(Boolean).join(" "));
   setText("rankingUpdated",
-    `Checked ${prettyDate(rankings.updated)}. Pulled automatically each morning; the linked profiles are authoritative.`);
+    `Checked ${prettyDate(rankings.updated)}. The linked profiles are authoritative.`);
 }
 
 /* ==========================================================================
