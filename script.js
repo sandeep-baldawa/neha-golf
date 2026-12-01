@@ -46,7 +46,7 @@ const config = {
   gpaUnweighted: "4.00",
   gpaNote: "Unweighted, through sophomore year",
   sat: "1460",
-  satNote: "Retaking in the fall",
+  satNote: "Retaking March 2027",
   coursework: "PLTW Principles of Biomedical Sciences",
   intendedMajor: "Pre-med / sports medicine",
   // Change to "American Red Cross Lifeguard" if she is guarding rather
