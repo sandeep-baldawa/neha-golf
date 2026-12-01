@@ -32,7 +32,7 @@ const config = {
   location: "Pleasanton, California",
   team: "Varsity girls golf",
   handedness: "Right-handed",
-  tours: "JGANC • U.S. Kids Golf • CIF high school",
+  tours: "JGANC • JTNC • HJGT • U.S. Kids Golf • CIF high school",
   heightFtIn: "",               // e.g. "5'4\"" — coaches ask
   driverCarryYds: "",           // e.g. "205" — coaches ask
 
@@ -466,6 +466,7 @@ const schedule = [
   // were contingent on advancing. The played rounds live in `results`.
   {sortDate:"2026-11-07", endDate:"2026-11-08", date:"Nov 7–8, 2026", event:"Paradise Valley Junior #4: 12–18", tour:"JGANC", venue:"Paradise Valley", status:"Confirmed"},
   {sortDate:"2026-12-05", endDate:"2026-12-06", date:"Dec 5–6, 2026", event:"Fairfield Junior Championship: 12–18", tour:"JGANC", venue:"Paradise Valley, Fairfield", status:"Registered"},
+  {sortDate:"2026-12-26", endDate:"2026-12-27", date:"Dec 26–27, 2026", event:"Southwest Open at Talking Stick", tour:"HJGT", venue:"Talking Stick Golf Club, Scottsdale, AZ", status:"Registered"},
   // The San Francisco City Championship runs over two weekends: stroke-play
   // qualifying at Lincoln Park, then match play across Lincoln Park and TPC
   // Harding Park. 111th playing. Entered in the Women's Championship division.
