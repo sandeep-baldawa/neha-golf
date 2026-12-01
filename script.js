@@ -17,7 +17,7 @@ const config = {
   // --- Optional. Each one appears only once it has a value ----------------
   swingVideoUrl: "",            // unlisted YouTube link is fine
   resumeUrl: "",                // one-page PDF in this repo, e.g. "neha-baldawa-golf-resume.pdf"
-  jgsProfileUrl: "https://www.juniorgolfscoreboard.com/",
+  jgsProfileUrl: "https://www.juniorgolfscoreboard.com/ranking_lookup.asp?fname=Neha&lname=Baldawa&city=Pleasanton&state=CA",
   tugrProfileUrl: "https://tugr.org/junior/player/neha%20baldawa%20:%20pleasanton,%20ca;%20usa%20(2028)%7C%7CJUNIOR_GIRLS",
   ncsaProfileUrl: "",
 
@@ -49,6 +49,9 @@ const config = {
   satNote: "Retaking in the fall",
   coursework: "PLTW Principles of Biomedical Sciences",
   intendedMajor: "Pre-med / sports medicine",
+  // Change to "American Red Cross Lifeguard" if she is guarding rather
+  // than only certified — a job reads better than a course.
+  certifications: "American Red Cross CPR/AED and First Aid",
 
   // --- Videos. Add objects here and the section appears -------------------
   // { title: "Driver, face-on and down-the-line", url: "https://youtu.be/…", note: "Recorded Aug 2026" }
@@ -596,7 +599,7 @@ function renderHero() {
 
 function renderQuickLinks() {
   const links = [
-    { url: config.jgsProfileUrl, label: "Junior Golf Scoreboard", sub: "Open JGS profile ↗" },
+    { url: config.jgsProfileUrl, label: "Junior Golf Scoreboard", sub: "Verify ranking ↗" },
     { url: config.tugrProfileUrl, label: "TUGR rankings", sub: "Open TUGR profile ↗" },
     { url: config.ncsaProfileUrl, label: "NCSA profile", sub: "Open NCSA ↗" },
     { url: config.priorityStatusUrl, label: "U.S. Kids priority status", sub: "Verify status ↗" },
@@ -766,6 +769,7 @@ function renderProfile() {
     ["GPA", config.gpaUnweighted, config.gpaNote],
     ["SAT", config.sat, config.satNote],
     ["Coursework", config.coursework],
+    ["Certifications", config.certifications],
     ["Intended major", config.intendedMajor],
   ]);
 }
