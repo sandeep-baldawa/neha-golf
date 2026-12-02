@@ -22,7 +22,9 @@ const config = {
   ncsaProfileUrl: "",
   // Junior Golf Hub's ranking. Public, so a coach can check it without a
   // subscription — the one verification link here that needs no account.
-  jghProfileUrl: "https://juniorgolfhub.com/rankings/profile/147777/neha-baldawa",
+  // JGH moved athlete pages to athletes.juniorgolfhub.com in Dec 2026; the old
+  // /rankings/profile/<id>/ form 404s. If this link dies, look there first.
+  jghProfileUrl: "https://athletes.juniorgolfhub.com/athlete/qCeWuOfJ/331790/NehaBaldawa",
 
   // Press coverage. Each entry appears in the verification links row.
   press: [
