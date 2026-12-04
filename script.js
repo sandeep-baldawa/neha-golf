@@ -549,6 +549,7 @@ const schedule = [
   {sortDate:"2026-11-07", endDate:"2026-11-08", date:"Nov 7–8, 2026", event:"Paradise Valley Junior #4: 12–18", tour:"JGANC", venue:"Paradise Valley", status:"Confirmed"},
   {sortDate:"2026-12-05", endDate:"2026-12-06", date:"Dec 5–6, 2026", event:"Fairfield Junior Championship: 12–18", tour:"JGANC", venue:"Paradise Valley, Fairfield", status:"Registered"},
   {sortDate:"2026-12-26", endDate:"2026-12-27", date:"Dec 26–27, 2026", event:"Southwest Open at Talking Stick", tour:"HJGT", venue:"Talking Stick Golf Club, Scottsdale, AZ", status:"Registered"},
+  {sortDate:"2027-02-20", endDate:"2027-02-21", date:"Feb 20–21, 2027", event:"Teen Series: Girls 15–18", tour:"U.S. Kids Golf", venue:"Swenson Park Golf Club, Stockton", status:"Registered"},
   // The San Francisco City Championship runs over two weekends: stroke-play
   // qualifying at Lincoln Park, then match play across Lincoln Park and TPC
   // Harding Park. 111th playing. Entered in the Women's Championship division.

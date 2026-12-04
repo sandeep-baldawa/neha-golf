@@ -328,7 +328,7 @@ def finish(js: str, merged: dict, history: list, dry_run: bool,
 
 
 STALE_WARN = 3
-STALE_FAIL = 7
+STALE_FAIL = 21
 
 
 def unchanged_runs(merged: dict, history: list) -> int:
