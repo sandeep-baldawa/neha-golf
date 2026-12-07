@@ -440,12 +440,19 @@ const rankings = {
    ========================================================================== */
 
 const results = [
+  {date:"2026-12-06", event:"Fairfield Junior Championship: 12–18", tour:"JGANC", score:"85", par:72, tees:"Gold", finish:"3rd",
+   notes:"Round 2 • 36-hole total 164 (+20), 3rd of 7 in Girls 16-18 • nine pars, no birdies • the four par 3s cost +5 between them, as much as the ten par 4s • a 5 on the par-3 8th and a 6 on the par-3 12th were five of the thirteen over par • 164 against 163 at the same course and tees four weeks earlier",
+   holePars: [5,4,3,5,4,4,4,3,4, 5,4,3,4,4,3,5,4,4],
+   holes:    [6,4,3,6,5,5,5,5,4, 5,4,6,6,4,3,6,4,4]},
+  {date:"2026-12-05", event:"Fairfield Junior Championship: 12–18", tour:"JGANC", score:"79", par:72, tees:"Gold",
+   notes:"Round 1 • 40 out, 39 in • her first round in the 70s in a JGANC event • Gold tees 73.5/127 • lowest scoring differential on record • 80 here four weeks earlier",
+   holePars: [5,4,3,5,4,4,4,3,4, 5,4,3,4,4,3,5,4,4]},
   {date:"2026-11-24", event:"Holiday Series I — Del Monte", tour:"JTNC", score:"84", par:72, tees:"White", yardage:"6085", finish:"DQ",
    notes:"Round 2 • 82 and 84 for a 36-hole total of 166, the two lowest rounds she has played at Del Monte — 201 for the same two days in 2025 • back nine 40 — her best nine at Del Monte: five pars, four bogeys, no doubles • disqualified under Rule 6.1b for playing from the wrong teeing area on one hole, where two tee boxes were both white; she played from the longer of the two • both rounds reported • 96 in the same event here last November",
    holePars: [5,4,4,3,4,3,4,4,5, 4,4,3,5,3,4,4,5,4],
    holes:    [7,4,5,3,4,4,6,5,6, 4,4,4,5,4,4,5,6,4]},
   {date:"2026-11-23", event:"Holiday Series I — Del Monte", tour:"JTNC", score:"82", par:72, tees:"White", yardage:"6085",
-   notes:"Round 1 • lowest scoring differential on record • two birdies, seven pars, nothing worse than a double all day • T17 of 34 after round one • 105 in the same event here last November, and 201 for the two days",
+   notes:"Round 1 • lowest scoring differential on record at the time • two birdies, seven pars, nothing worse than a double all day • T17 of 34 after round one • 105 in the same event here last November, and 201 for the two days",
    holePars: [5,4,4,3,4,3,4,4,5, 4,4,3,5,3,4,4,5,4],
    holes:    [5,4,5,3,3,4,5,6,5, 4,5,4,4,3,4,5,7,6]},
   {date:"2026-11-21", event:"Central Valley Fall Local Tour — Swenson Park Golf Club", tour:"U.S. Kids Golf", score:"82", par:72, yardage:"5568", finish:"2nd",
@@ -633,6 +640,8 @@ const schedule = [
   {sortDate:"2026-11-07", endDate:"2026-11-08", date:"Nov 7–8, 2026", event:"Paradise Valley Junior #4: 12–18", tour:"JGANC", venue:"Paradise Valley", status:"Confirmed"},
   {sortDate:"2026-12-05", endDate:"2026-12-06", date:"Dec 5–6, 2026", event:"Fairfield Junior Championship: 12–18", tour:"JGANC", venue:"Paradise Valley, Fairfield", status:"Registered"},
   {sortDate:"2026-12-26", endDate:"2026-12-27", date:"Dec 26–27, 2026", event:"Southwest Open at Talking Stick", tour:"HJGT", venue:"Talking Stick Golf Club, Scottsdale, AZ", status:"Registered"},
+  {sortDate:"2027-01-09", endDate:"2027-01-10", date:"Jan 9–10, 2027", event:"Sunday Swing Golf Performance Junior #1", tour:"JGANC", venue:"Bing Maloney Golf Course, Sacramento", status:"Registered"},
+  {sortDate:"2027-01-23", endDate:"2027-01-24", date:"Jan 23–24, 2027", event:"Haggin Oaks Junior (Team Qualifier #1)", tour:"JGANC", venue:"Haggin Oaks MacKenzie, Sacramento", status:"Registered"},
   {sortDate:"2027-02-20", endDate:"2027-02-21", date:"Feb 20–21, 2027", event:"Teen Series: Girls 15–18", tour:"U.S. Kids Golf", venue:"Swenson Park Golf Club, Stockton", status:"Registered"},
   // The San Francisco City Championship runs over two weekends: stroke-play
   // qualifying at Lincoln Park, then match play across Lincoln Park and TPC
