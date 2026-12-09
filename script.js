@@ -669,9 +669,10 @@ const schedule = [
   {sortDate:"2026-12-05", endDate:"2026-12-06", date:"Dec 5–6, 2026", event:"Fairfield Junior Championship: 12–18", tour:"JGANC", venue:"Paradise Valley, Fairfield", status:"Registered"},
   {sortDate:"2026-12-26", endDate:"2026-12-27", date:"Dec 26–27, 2026", event:"Southwest Open at Talking Stick", tour:"HJGT", venue:"Talking Stick Golf Club, Scottsdale, AZ", status:"Registered"},
   {sortDate:"2027-01-09", endDate:"2027-01-10", date:"Jan 9–10, 2027", event:"Sunday Swing Golf Performance Junior #1", tour:"JGANC", venue:"Bing Maloney Golf Course, Sacramento", status:"Registered"},
+  {sortDate:"2027-01-16", endDate:"2027-01-17", date:"Jan 16–17, 2027", event:"Teen Series: Girls 12–18", tour:"U.S. Kids Golf", venue:"Coyote Creek Golf Club (Valley), Morgan Hill", status:"Registered"},
   {sortDate:"2027-01-23", endDate:"2027-01-24", date:"Jan 23–24, 2027", event:"Haggin Oaks Junior (Team Qualifier #1)", tour:"JGANC", venue:"Haggin Oaks MacKenzie, Sacramento", status:"Registered"},
   {sortDate:"2027-02-13", endDate:"2027-02-14", date:"Feb 13–14, 2027", event:"Rancho Murieta Junior (Team Qualifier #2)", tour:"JGANC", venue:"Rancho Murieta CC North, Rancho Murieta", status:"Registered"},
-  {sortDate:"2027-02-20", endDate:"2027-02-21", date:"Feb 20–21, 2027", event:"Teen Series: Girls 15–18", tour:"U.S. Kids Golf", venue:"Swenson Park Golf Club, Stockton", status:"Registered"},
+  {sortDate:"2027-02-20", endDate:"2027-02-21", date:"Feb 20–21, 2027", event:"Teen Series: Girls 12–18", tour:"U.S. Kids Golf", venue:"Swenson Park Golf Club, Stockton", status:"Registered"},
   // The San Francisco City Championship runs over two weekends: stroke-play
   // qualifying at Lincoln Park, then match play across Lincoln Park and TPC
   // Harding Park. 111th playing. Entered in the Women's Championship division.
