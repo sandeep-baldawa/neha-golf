@@ -699,6 +699,7 @@ const schedule = [
   {sortDate:"2027-01-09", endDate:"2027-01-10", date:"Jan 9–10, 2027", event:"Sunday Swing Golf Performance Junior #1", tour:"JGANC", venue:"Bing Maloney Golf Course, Sacramento", status:"Registered"},
   {sortDate:"2027-01-16", endDate:"2027-01-17", date:"Jan 16–17, 2027", event:"Teen Series: Girls 12–18", tour:"U.S. Kids Golf", venue:"Coyote Creek Golf Club (Valley), Morgan Hill", status:"Registered"},
   {sortDate:"2027-01-23", endDate:"2027-01-24", date:"Jan 23–24, 2027", event:"Haggin Oaks Junior (Team Qualifier #1)", tour:"JGANC", venue:"Haggin Oaks MacKenzie, Sacramento", status:"Registered"},
+  {sortDate:"2027-01-30", endDate:"2027-01-31", date:"Jan 30–31, 2027", event:"Teen Series: Girls 12–18", tour:"U.S. Kids Golf", venue:"Baylands Golf Links, Palo Alto", status:"Registered"},
   {sortDate:"2027-02-13", endDate:"2027-02-14", date:"Feb 13–14, 2027", event:"Rancho Murieta Junior (Team Qualifier #2)", tour:"JGANC", venue:"Rancho Murieta CC North, Rancho Murieta", status:"Registered"},
   {sortDate:"2027-02-20", endDate:"2027-02-21", date:"Feb 20–21, 2027", event:"Teen Series: Girls 12–18", tour:"U.S. Kids Golf", venue:"Swenson Park Golf Club, Stockton", status:"Registered"},
   // The San Francisco City Championship runs over two weekends: stroke-play
