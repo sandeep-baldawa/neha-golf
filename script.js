@@ -118,7 +118,7 @@ const config = {
    ========================================================================== */
 /* RANKINGS:BEGIN */
 const rankings = {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "jgs": {
     "rank_overall": 3115,
     "gross_scoring_average": 85.05,
@@ -818,6 +818,34 @@ const rankings = {
     },
     {
       "date": "2026-12-23",
+      "jgs.rank_overall": 3115,
+      "jgs.gross_scoring_average": 85.05,
+      "jgs.class_rank": 747,
+      "jgs.state_rank": 517,
+      "jgs.state_class_rank": 116,
+      "jgs.events": 9,
+      "jgs.strength_of_tournaments": 96.47,
+      "jgs.scoring_diff": 9.92,
+      "tugr.global": 3221,
+      "tugr.relative_strokes": 22.1027304,
+      "tugr.country": 2817,
+      "tugr.state": 671,
+      "tugr.county": 29,
+      "tugr.hometown": 9,
+      "tugr.rounds": 55,
+      "tugr.competitors_played": 118,
+      "tugr.competitors_beaten": 35,
+      "tugr.win_rate": 29.7,
+      "jgh.rank_overall": 2707,
+      "jgh.class_rank": 655,
+      "jgh.state_rank": 592,
+      "jgh.scoring_average": 84.44,
+      "jgh.scoring_diff": 12.27,
+      "jgh.tournaments": 27,
+      "jgh.rounds": 36
+    },
+    {
+      "date": "2026-12-24",
       "jgs.rank_overall": 3115,
       "jgs.gross_scoring_average": 85.05,
       "jgs.class_rank": 747,
