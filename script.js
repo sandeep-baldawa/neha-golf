@@ -944,6 +944,10 @@ const rankings = {
    ========================================================================== */
 
 const results = [
+  {date:"2026-12-26", event:"HJGT Southwest Open — Talking Stick (Piipaash)", tour:"HJGT", score:"83", par:71, yardage:"5662",
+   notes:"Round 1 • 40 out, 43 back • birdie on the par-5 7th • 8 pars and 6 greens in regulation • the four par 3s played to +6, half the round's damage, with every tee shot missing right • first HJGT start",
+   holePars: [4,4,3,4,4,4,5,4,3, 4,4,4,3,5,4,5,3,4],
+   holes:    [4,5,4,4,6,4,4,5,4, 4,5,4,5,5,6,5,5,4]},
   {date:"2026-12-06", event:"Fairfield Junior Championship: 12–18", tour:"JGANC", score:"85", par:72, tees:"Gold", finish:"3rd",
    notes:"Round 2 • 36-hole total 164 (+20), 3rd of 7 in Girls 16-18 • nine pars, no birdies • the four par 3s cost +5 between them, as much as the ten par 4s • a 5 on the par-3 8th and a 6 on the par-3 12th were five of the thirteen over par • 164 against 163 at the same course and tees four weeks earlier",
    holePars: [5,4,3,5,4,4,4,3,4, 5,4,3,4,4,3,5,4,4],
