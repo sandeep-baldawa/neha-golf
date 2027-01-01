@@ -1296,10 +1296,6 @@ const schedule = [
   {sortDate:"2027-01-30", endDate:"2027-01-31", date:"Jan 30–31, 2027", event:"Teen Series: Girls 12–18", tour:"U.S. Kids Golf", venue:"Baylands Golf Links, Palo Alto", status:"Registered"},
   {sortDate:"2027-02-13", endDate:"2027-02-14", date:"Feb 13–14, 2027", event:"Rancho Murieta Junior (Team Qualifier #2)", tour:"JGANC", venue:"Rancho Murieta CC North, Rancho Murieta", status:"Registered"},
   {sortDate:"2027-02-20", endDate:"2027-02-21", date:"Feb 20–21, 2027", event:"Teen Series: Girls 12–18", tour:"U.S. Kids Golf", venue:"Swenson Park Golf Club, Stockton", status:"Registered"},
-  // The San Francisco City Championship runs over two weekends: stroke-play
-  // qualifying at Lincoln Park, then match play across Lincoln Park and TPC
-  // Harding Park. 111th playing. Entered in the Women's Championship division.
-  {sortDate:"2027-03-12", endDate:"2027-03-21", date:"Mar 12–14 & 20–21, 2027", event:"San Francisco City Championship — Women's", tour:"Amateur", venue:"Lincoln Park & TPC Harding Park, San Francisco", status:"Registered"},
 ];
 
 /* Sorted by sortDate (the first day of the event) so a new entry can be pasted
