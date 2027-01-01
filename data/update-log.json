@@ -1,12 +1,5 @@
 [
   {
-    "checked_at": "2026-09-21T18:37:21.632524+00:00",
-    "existing_count": 68,
-    "discovered_count": 0,
-    "added": [],
-    "review_count": 0
-  },
-  {
     "checked_at": "2026-09-22T17:36:29.551236+00:00",
     "existing_count": 68,
     "discovered_count": 0,
@@ -694,6 +687,13 @@
   },
   {
     "checked_at": "2026-12-31T20:29:00.413329+00:00",
+    "existing_count": 90,
+    "discovered_count": 0,
+    "added": [],
+    "review_count": 0
+  },
+  {
+    "checked_at": "2027-01-01T20:47:43.299070+00:00",
     "existing_count": 90,
     "discovered_count": 0,
     "added": [],
